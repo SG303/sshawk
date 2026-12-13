@@ -281,14 +281,14 @@ wheels = [
 
 [[package]]
 name = "ntc-templates"
-version = "9.4.0"
+version = "9.4.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "textfsm" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/43/04/4b37ee4a090e7c83ac1f36ca899d674dd85b5b8a4fa7e3f59aad01371d0d/ntc_templates-9.4.0.tar.gz", hash = "sha256:8f620c25de1b4d07fc4ff555eada639d27855ef51833154f7a75aaeab89a7785", size = 329206, upload-time = "2026-11-19T20:13:59.989Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5a/63/94d67fd2feefe215e8b5b58e4b1a9946aa3f678f8f7e27d8a917a1641810/ntc_templates-9.4.1.tar.gz", hash = "sha256:d0c9f54769f6c3bf14fcb649b05968cc2d5e254a47a7a2168bcba497ffa20b9b", size = 329117, upload-time = "2026-12-01T17:57:14.352Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/87/37/3c9f1dcfa56aaf5000e00fcd7dbfb68506107d981bb871b17c203b2c4e47/ntc_templates-9.4.0-py3-none-any.whl", hash = "sha256:4c2301c669889f128507418543ee7d401719c31490656902880e09c0b57fbc14", size = 654148, upload-time = "2026-11-19T20:13:58.609Z" },
+    { url = "https://files.pythonhosted.org/packages/0c/1f/a1faae54efee519afce1e5b4324859919c8e94991a177258df031ea15195/ntc_templates-9.4.1-py3-none-any.whl", hash = "sha256:318b48a3f5a5f1e6079209d84384669d0514ccf19761aea43aba08fc20a41d9a", size = 654156, upload-time = "2026-12-01T17:57:12.804Z" },
 ]
 
 [[package]]
