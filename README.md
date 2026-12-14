@@ -1,13 +1,30 @@
-# sshawk
+<p align="center"><img src="assets/icon.svg" alt="sshawk logo" width="160"></p>
+<h1 align="center">sshawk</h1>
+<p align="center"><b>Collect inventory data from network devices over SSH</b></p>
+
+![sshawk HTML report with firmware by platform (demo data)](assets/screenshot.png)
+
+> [!NOTE]
+> Personal project, built with AI coding agents under my supervision. Review the code carefully before you use it.
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Install](#install)
+- [Command line](#command-line)
+- [Python API](#python-api)
+- [How it works](#how-it-works)
+- [Development](#development)
+- [Status](#status)
+- [License](#license)
+
+## Overview
 
 Collect inventory data from network devices over SSH: hostname, model, serial numbers
 (per stack member), firmware version, uptime and CDP/LLDP neighbors. Point it at IP
 ranges, give it one or more credential sets, and get the result as Excel, CSV, JSON or
 an HTML report. The scanner only runs read-only `show`/`display` commands (for Cisco
 with a secret configured, it also enters enable mode).
-
-> [!NOTE]
-> Personal project, built with AI coding agents under my supervision. Review the code carefully before you use it.
 
 Supported platforms (detected automatically):
 
