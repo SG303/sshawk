@@ -25,9 +25,13 @@ personal data; English for everything in the repo; talk to me in German.
 1. In a PR: bump the version in `pyproject.toml` and `src/sshawk/__init__.py`
    (both must match), run `uv lock`, move `## [Unreleased]` in CHANGELOG.md to
    the new version with today's date.
-2. After the merge, tag the merge commit on `main` with `v<version>` and push
-   the tag. CI builds the Windows and Linux binaries and publishes the GitHub
-   release with SHA256SUMS. Never move or reuse a tag.
+2. The merge to `main` releases it: once the tests and both builds are green,
+   the `release` job in `.github/workflows/build.yml` creates the tag
+   `v<version>` and the GitHub release with the Windows and Linux binaries,
+   SHA256SUMS.txt and the notes from CHANGELOG.md. If the tag already exists,
+   it publishes nothing. If the run fails, re-run it.
+
+Never create, move or reuse a tag by hand.
 
 ## Conventions
 
