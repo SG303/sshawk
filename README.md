@@ -202,8 +202,9 @@ uv run --group build python packaging/build.py   # native: dist/sshawk(.exe)
 packaging/build-linux.sh                         # Linux binary for old glibc (docker)
 ```
 
-GitHub Actions runs the tests on Linux and Windows and builds both binaries; pushing a
-`v*` tag publishes them as a release.
+GitHub Actions runs the tests on Linux and Windows and builds both binaries. Merging a
+new version (`pyproject.toml`) to `main` publishes them as a release, with the notes from
+[CHANGELOG.md](CHANGELOG.md).
 
 ## Status
 
