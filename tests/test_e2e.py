@@ -146,6 +146,34 @@ def test_session_send_parses_with_textfsm(lab):
     assert rows[0]["sn"] == "FOC2345X0AB"
 
 
+STRAY_LINES = {
+    "prompt": "sw01#",
+    "syslog": "*Dec 29 10:00:00.000: %LINK-3-UPDOWN: Interface GigabitEthernet1/0/1, "
+    "changed state to up",
+}
+
+
+@pytest.mark.parametrize("stray", STRAY_LINES.values(), ids=STRAY_LINES.keys())
+def test_show_inventory_ignores_stray_lines(stray):
+    spec = DeviceSpec.load("cisco_2960x")
+    first, second = spec.commands["show inventory"].split("\n\n", 1)
+    spec.commands["show inventory"] = f"{first}\n{stray}\n\n{second}"
+    device = FakeDevice(spec).start()
+    try:
+        info = sshawk.scan_one(device.target, [GOOD], sshawk.ScanOptions(neighbors=True))
+        with sshawk.connect(device.target, [GOOD]) as session:
+            assert stray in session.send("show inventory")
+            rows = session.send("show inventory", parse=True)
+    finally:
+        device.stop()
+
+    serials = ["FOC1932X2EF", "FOC19320AAA"]
+    assert info.status == Status.OK, info.error
+    assert [e["sn"] for e in info.extra["inventory"]] == serials
+    assert_matches_expected(info, spec.expected)
+    assert [r["sn"] for r in rows] == serials
+
+
 @pytest.mark.parametrize("name", ["huawei_s5720_stack"])
 def test_unknown_platform_is_unsupported(lab, name):
     spec = DeviceSpec(

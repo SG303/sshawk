@@ -1,0 +1,24 @@
+# Copied from ntc-templates 9.4.1, templates/cisco_ios_show_inventory.textfsm.
+# Copyright 2015 Jason Edelman <jason@networktocode.com>, Network to Code, LLC
+# Licensed under the Apache License 2.0, see LICENSE-ntc-templates.
+# Changed for sshawk: removed the final rule "^. -> Error", so that unknown lines
+# (prompt, syslog message) are ignored instead of failing the whole collection.
+Value NAME (.*)
+Value DESCR (.*)
+Value PID ((?:[^,]*[^,\s])?)
+Value VID (\S*)
+Value SN (\S+)
+
+Start
+  ^NAME:\s+"${NAME}",\s+DESCR:\s+"${DESCR}"
+  ^PID:\s+${PID}.*,.*VID:\s+${VID}\s*,.*SN:\s+${SN} -> Record
+  ^PID:\s+,.*VID:\s+${VID}\s*,.*SN: -> Record
+  ^PID:\s+${PID}.*,.*VID:\s+${VID}\s*,.*SN: -> Record
+  ^PID:\s+,.*VID:\s+${VID}\s*,.*SN:\s+${SN} -> Record
+  ^PID:\s+${PID}.*,.*VID:\s+${VID}.*
+  ^PID:\s+,.*VID:\s+${VID}.*
+  ^.*SN:\s+${SN} -> Record
+  ^.*SN: -> Record
+  # Capture time-stamp if vty line has command time-stamping turned on
+  ^Load\s+for\s+
+  ^Time\s+source\s+is

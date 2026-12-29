@@ -5,7 +5,7 @@ from __future__ import annotations
 from conftest import FakeConnection, assert_matches_expected
 from sshawk.drivers import driver_for
 from sshawk.drivers.base import prompt_hostname
-from sshawk.drivers.cisco import parse_show_version
+from sshawk.drivers.cisco import parse_show_inventory, parse_show_version
 from sshawk.models import DeviceInfo, Status
 
 
@@ -56,3 +56,14 @@ def test_cisco_router_without_stack_table():
     assert data["model"] == "ISR4331/K9"
     assert data["serial"] == "FLM2222W0AB"
     assert data["members"] == []
+
+
+def test_cisco_inventory_keeps_full_serial_and_strips_vid():
+    text = (
+        'NAME: "Gi1/0/49", DESCR: "1000BaseSX SFP"\n'
+        "PID: GLC-SX-MMD          , VID: V01  , SN: ABC-12345\n"
+    )
+    (entry,) = parse_show_inventory(text)
+    assert entry["pid"] == "GLC-SX-MMD"
+    assert entry["vid"] == "V01"
+    assert entry["sn"] == "ABC-12345"
